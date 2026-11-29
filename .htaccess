@@ -1,0 +1,9 @@
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Route all requests through router.php so extensionless SWF files get
+    # application/x-shockwave-flash MIME type and case-insensitive lookup on Linux
+    RewriteCond %{REQUEST_URI} !router\.php$
+    RewriteRule ^ router.php [L,QSA]
+</IfModule>
